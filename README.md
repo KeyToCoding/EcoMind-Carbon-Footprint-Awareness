@@ -1,127 +1,63 @@
-# 🌍 EcoMind - Carbon Footprint Awareness Platform
+# EcoMind — Carbon Footprint Awareness
 
-An interactive, visually stunning, and highly optimized web platform localized for Indian citizens. It features advanced micro-animations, real-time CO₂ data streaming simulations, custom SVG data visualizations, gamified habit tracking, and expert sustainability coaching powered by **Google Gemini AI**.
+**An interactive project for estimating a personal carbon footprint and exploring everyday habits.**
 
-[![Tech-Stack](https://img.shields.io/badge/Stack-Fullstack--Hybrid-mediumblue?style=for-the-badge)](#)
-[![Python-Flask](https://img.shields.io/badge/Backend-Flask--Python-brightgreen?style=for-the-badge)](#)
-[![Docker](https://img.shields.io/badge/Container-Docker-blue?style=for-the-badge)](#)
-[![Gemini](https://img.shields.io/badge/AI-Google--Gemini--3.5-orange?style=for-the-badge)](#)
+EcoMind combines a transport, home-energy, diet and shopping calculator with visual comparisons, habit tracking and optional Gemini-generated suggestions. The repository contains a React/Express implementation and a separate Flask implementation.
 
----
+## Engineering highlights
 
-## 🌟 Features
+- Multi-step inputs and category-based footprint estimates.
+- Visual feedback, score comparisons and local habit tracking.
+- Server-side Gemini integration for optional personalised suggestions.
+- Calculation tests in [`src/calculations.test.ts`](src/calculations.test.ts).
 
-- **Earth Pulse Live Header**: Displays an animated rotating Earth SVG alongside a real-time atmospheric CO₂ counter ticking up from 421 ppm, reinforcing global ecological context.
-- **Smart 4-Step Wizard**: An elegant step-by-step calculator encompassing Transport, Home Energy (including standard Indian LPG Cylinders and Solar grid offsets), Diet Sliders, and consumer Shopping Habits.
-- **Real-Time Circular SVG Score Gauge**: Dynamically updates and transitions color as the user fills in parameters (Green ➔ Yellow ➔ Orange ➔ Red). Incorporates a **Carbon Annual Age** days consumed logic.
-- **Eco Habit Tracker (localStorage)**: Gamifies action items like avoiding plastic, short showers, eating vegetarian, and commuting via metro/walking. Features a daily fire streak indicator and unlocks incremental achievement badges (Seedling, Sapling, Tree, Forest).
-- **Gemini AI Insights Coach**: Automatically analyses the user's localized footprint to deliver structured tips, a personalized Weekly Challenge, motivational triggers, and custom fun facts.
-- **Comparison Dashboard**: Visualizes your monthly footprint against localized baseline benchmarks (Avg Indian: 150 kg, Paris Accord Limit: 83 kg, Global Citizen: 400 kg) using custom horizontal CSS chart grids and SVG category distribution donuts.
-- **Share Eco-Scorecard**: Instantly renders visual carbon credential certificates with one-click Twitter/X feed sharing triggers and clipboard copy commands.
+**Stack:** React · TypeScript · Vite · Express · Tailwind CSS · Gemini SDK
+**Alternative backend/UI:** Python · Flask · HTML/CSS/JavaScript
 
----
+## Run the React / Express version
 
-## 🛠️ Tech Stack
-
-- **Backend**: Python + Flask / TypeScript Node + Express (Full double-stack support)
-- **AI Integration**: Google Gemini AI (`gemini-3.5-flash` via `@google/genai` or python `google-generativeai`)
-- **Frontend**: Pure HTML, Tailwind CSS Utility Layouts, Vanilla JavaScript/TypeScript
-- **Deployment & Cloud**: Docker container systems, Google Cloud Run
-
----
-
-## 🚀 Setup Instructions
-
-### Local Development (Python + Flask)
-
-1. **Clone the repository**:
-   ```bash
-   git clone <repository_url>
-   cd carbon-footprint-platform
-   ```
-
-2. **Prepare environment configs**:
-   Copy `.env.example` configurations to `.env` file:
-   ```bash
-   cp .env.example .env
-   ```
-   Add your verified `GEMINI_API_KEY` obtained from [Google AI Studio](https://aistudio.google.com).
-
-3. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Launch Server**:
-   ```bash
-   python app.py
-   ```
-   The application is available at `http://localhost:8080`.
-
----
-
-### Docker System Run
-
-1. **Build Container**:
-   ```bash
-   docker build -t carbon-app .
-   ```
-
-2. **Run Container**:
-   ```bash
-   docker run -d -p 8080:8080 --env-file .env carbon-app
-   ```
-
----
-
-### Google Cloud Run Deployment
-
-Deploy your container directly onto serverless Cloud Run grids in seconds:
 ```bash
-gcloud builds submit --tag gcr.io/PROJECT_ID/carbon-app
-gcloud run deploy carbon-app \
-  --image gcr.io/PROJECT_ID/carbon-app \
-  --platform managed \
-  --region asia-south1 \
-  --allow-unauthenticated \
-  --set-env-vars GEMINI_API_KEY=your_key_here
+git clone https://github.com/KeyToCoding/EcoMind-Carbon-Footprint-Awareness.git
+cd EcoMind-Carbon-Footprint-Awareness
+npm install
+npm run dev
 ```
 
----
+Open **http://localhost:3000**. To enable AI insights, create a local `.env` containing your own `GEMINI_API_KEY`. The model identifier is configured in `server.ts`; availability depends on your API account and may require an update.
 
-## 📊 India-Specific Emission Factors
+```bash
+npm test
+npm run lint
+npm run build
+npm start
+```
 
-We utilize official regional grid averages and customized fuel counts to anchor Indian consumer footprint calculations:
+These commands run calculation tests, TypeScript checks, the build and the built server respectively.
 
-| Emission Source | Factor Value | Metrics Unit |
-| :--- | :--- | :--- |
-| **Car (Petrol)** | `0.21` | kg CO₂ / km |
-| **Car (Diesel)** | `0.17` | kg CO₂ / km |
-| **City bus** | `0.089` | kg CO₂ / km |
-| **Metro / local trains** | `0.041` | kg CO₂ / km |
-| **Auto-Rickshaw** | `0.11` | kg CO₂ / km |
-| **Domestic Flights** | `0.255` | kg CO₂ / km |
-| **Grid Electricity** | `0.82` | kg CO₂ / kWh |
-| **Home LPG Cylinder** | `39.6` | kg CO₂ / 14.2 kg cylinder |
-| **Solar Grid Offset** | `-15.0` | kg CO₂ offset / month |
-| **Recycling Offset** | `-10.0` | kg CO₂ offset / month |
+## Run the Flask version
 
----
+From the repository root, in a separate Python environment:
 
-## 🔌 Core API Endpoints
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
 
-Our underlying JSON API conforms to production parameters with strict error handlers:
+Open **http://localhost:8080**. Optional AI insights use `GEMINI_API_KEY`; set your own `FLASK_SECRET_KEY` for session configuration. The Flask implementation serves `templates/index.html` and assets in `static/`.
 
-| Route | Method | Payload Scheme | Response Summary |
-| :--- | :--- | :--- | :--- |
-| `/health` | `GET` | *None* | returns service health status details |
-| `/calculate` | `POST` | Questionnaire answers (km, kWh, cylinders) | Complete formatted category footprint data breaks |
-| `/ai-insights` | `POST` | Calculation outputs & carbon summary | Double-quoted JSON structured coach feedback from Gemini |
-| `/log-action` | `POST` | Action Identifier key | Real-time session habits logged, streak and badge updates |
+## Interpretation and limitations
 
----
+Footprints are estimates based on factors in the source, not certified emissions measurements. The animated atmospheric CO₂ counter is a simulation, not a live monitoring feed. Comparison thresholds and suggested actions are educational project assumptions. Browser-local habit data is not a synced user account.
 
-## 📄 License
+## Code guide
 
-Distributed under the MIT License. See `LICENSE` for more information.
-🌱 Designed with utmost dedication to localized climate action!
+| File | Purpose |
+| --- | --- |
+| `src/App.tsx` | React interface |
+| `server.ts` | Express endpoints and AI integration |
+| `app.py` | Flask routes and calculation implementation |
+| `src/calculations.test.ts` | Calculation checks |
+
+## Author
+
+[Kartikey Vishwakarma](https://github.com/KeyToCoding) · [LinkedIn](https://www.linkedin.com/in/kartikey28/)
